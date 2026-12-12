@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://c7d8iyj6lk771"]
+
+[ext_resource type="Script" uid="uid://bgvxl10phrvjv" path="res://scripts/person_lookup/person_lookup_tab.gd" id="1_s68j1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymrjo"]
+bg_color = Color(0.8560673, 0.8560673, 0.856067, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ymrjo"]
+
+[sub_resource type="FontVariation" id="FontVariation_7r6q0"]
+variation_embolden = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_uhva6"]
+font = SubResource("FontVariation_7r6q0")
+
+[node name="Person Lookup" type="Control" unique_id=1198341914]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_s68j1")
+metadata/_tab_index = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1546263023]
+layout_mode = 0
+offset_left = 32.0
+offset_top = 22.0
+offset_right = 461.0
+offset_bottom = 243.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ymrjo")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=2026272903]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1843972523]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer" unique_id=75243013]
+layout_mode = 2
+
+[node name="ProfileTextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=973485021]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+texture = SubResource("PlaceholderTexture2D_ymrjo")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1952706721]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Header" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1033504895]
+layout_mode = 2
+text = "Fake City Driver's License"
+label_settings = SubResource("LabelSettings_uhva6")
+horizontal_alignment = 1
+
+[node name="LicenseNum" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1691581337]
+layout_mode = 2
+text = "AABB123123"
+
+[node name="FullNameLabel" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=226355971]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Daniel Tresdon"

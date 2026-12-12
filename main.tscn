@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://gauqvees6jdx"]
+
+[ext_resource type="PackedScene" uid="uid://nqu6vmxjpnrg" path="res://scenes/dialogue_tab.tscn" id="1_0xm2m"]
+[ext_resource type="Script" uid="uid://brux2rjv0sd8v" path="res://scripts/PrototypeMain.gd" id="1_1bvp3"]
+[ext_resource type="Script" uid="uid://ddsjtfrm4exa1" path="res://scripts/resources/person.gd" id="2_7mycd"]
+[ext_resource type="Resource" uid="uid://dvdt5lff606jc" path="res://resources/people/daniel_tresdon.tres" id="3_272bh"]
+
+[node name="Control" type="Control" unique_id=370049462]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1bvp3")
+people = Array[ExtResource("2_7mycd")]([ExtResource("3_272bh")])
+
+[node name="TabContainer" type="TabContainer" parent="." unique_id=645254044]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+current_tab = 0
+
+[node name="Dialogue" parent="TabContainer" unique_id=1447912941 instance=ExtResource("1_0xm2m")]
+unique_name_in_owner = true
+layout_mode = 2

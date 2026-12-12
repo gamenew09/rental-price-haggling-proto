@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://nqu6vmxjpnrg"]
+
+[ext_resource type="Script" uid="uid://coo4kvwiywtor" path="res://scripts/dialogue/dialogue_tab.gd" id="1_ss2e0"]
+[ext_resource type="PackedScene" uid="uid://dm75hrh0jp2vh" path="res://scenes/dialogue_option_templates/choice_button.tscn" id="2_skwnd"]
+
+[node name="Dialogue" type="Control" unique_id=1447912941]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ss2e0")
+option_scene = ExtResource("2_skwnd")
+metadata/_tab_index = 0
+
+[node name="DialoguePersonImageBG" type="ColorRect" parent="." unique_id=1568506741]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 15.0
+offset_right = 314.0
+offset_bottom = 446.0
+color = Color(0.41598046, 0.41598043, 0.4159804, 1)
+
+[node name="DialoguePersonImage" type="TextureRect" parent="DialoguePersonImageBG" unique_id=1066944825]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1887491048]
+propagate_maximum_size = false
+clip_contents = true
+layout_mode = 0
+offset_left = 315.0
+offset_top = 59.0
+offset_right = 1149.0
+offset_bottom = 231.0
+
+[node name="DialoguePersonFirstName" type="Label" parent="VBoxContainer" unique_id=1090043957]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="DialogueText" type="RichTextLabel" parent="VBoxContainer" unique_id=539054443]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OptionsContainer" type="GridContainer" parent="VBoxContainer" unique_id=821734916]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+columns = 2

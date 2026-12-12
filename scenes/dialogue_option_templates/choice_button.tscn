@@ -1,0 +1,5 @@
+[gd_scene format=3 uid="uid://dm75hrh0jp2vh"]
+
+[node name="ChoiceButton" type="Button" unique_id=1795792189]
+custom_minimum_size = Vector2(0, 32)
+size_flags_horizontal = 3

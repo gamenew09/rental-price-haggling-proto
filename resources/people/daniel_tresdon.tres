@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Person" format=3 uid="uid://dvdt5lff606jc"]
+
+[ext_resource type="Script" uid="uid://32u0w41ey2uo" path="res://scripts/resources/person_dialogue_set.gd" id="1_o00ou"]
+[ext_resource type="Script" uid="uid://ddsjtfrm4exa1" path="res://scripts/resources/person.gd" id="1_r0u6d"]
+[ext_resource type="Texture2D" uid="uid://t0qn5f457am1" path="res://resources/images/young-bearded-man-with-striped-shirt_273609-5677.png" id="2_7vs2u"]
+
+[sub_resource type="Resource" id="Resource_r0u6d"]
+script = ExtResource("1_o00ou")
+intro = Array[String](["Hello, I'd like to rent a {vehicle} please!"])
+metadata/_custom_type_script = "uid://32u0w41ey2uo"
+
+[resource]
+script = ExtResource("1_r0u6d")
+first_name = "Daniel"
+last_name = "Tresdon"
+photo = ExtResource("2_7vs2u")
+dialogue_set = SubResource("Resource_r0u6d")
+metadata/_custom_type_script = "uid://ddsjtfrm4exa1"

@@ -28,3 +28,5 @@ current_tab = 0
 [node name="Dialogue" parent="TabContainer" unique_id=1447912941 instance=ExtResource("1_0xm2m")]
 unique_name_in_owner = true
 layout_mode = 2
+
+[connection signal="option_chosen" from="TabContainer/Dialogue" to="." method="_on_dialogue_option_chosen"]

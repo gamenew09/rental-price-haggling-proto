@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://coo4kvwiywtor" path="res://scripts/dialogue/dialogue_tab.gd" id="1_ss2e0"]
 [ext_resource type="PackedScene" uid="uid://dm75hrh0jp2vh" path="res://scenes/dialogue_option_templates/choice_button.tscn" id="2_skwnd"]
+[ext_resource type="PackedScene" uid="uid://ew66ooddvi8g" path="res://scenes/dialogue_option_templates/choice_haggle.tscn" id="3_pliyr"]
 
 [node name="Dialogue" type="Control" unique_id=1447912941]
 layout_mode = 3
@@ -15,6 +16,7 @@ option_scene = ExtResource("2_skwnd")
 metadata/_tab_index = 0
 
 [node name="DialoguePersonImageBG" type="ColorRect" parent="." unique_id=1568506741]
+clip_contents = true
 layout_mode = 0
 offset_left = 19.0
 offset_top = 15.0
@@ -53,3 +55,6 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
 columns = 2
+
+[node name="ChoiceHaggle" parent="VBoxContainer/OptionsContainer" unique_id=187329475 instance=ExtResource("3_pliyr")]
+layout_mode = 2

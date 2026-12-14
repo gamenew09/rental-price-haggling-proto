@@ -1,7 +1,10 @@
 class_name DialogueTab
 extends Control
 
+signal option_chosen(index: int, label: String)
+
 @export var option_scene: PackedScene
+@export var haggle_scene: PackedScene
 
 @export var person: Person:
 	get():
@@ -14,10 +17,11 @@ extends Control
 func _on_person_updated():
 	if !person:
 		%DialoguePersonFirstName.text = ""
+		%DialoguePersonImage.texture = null
 		return
 	
-	
 	%DialoguePersonFirstName.text = person.first_name
+	%DialoguePersonImage.texture = person.photo
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -33,13 +37,21 @@ func show_dialogue(line: String, options: Array[String]) -> void:
 	for i in options.size():
 		var option := options[i]
 		
+		var option_inst: Control
 		if option == "HAGGLE":
-			pass
+			var haggle_opt := haggle_scene.instantiate() as HaggleChoice
+			haggle_opt.confirmed.connect(
+				func():
+					option_chosen.emit(i, option)
+			)
+			option_inst = haggle_opt
 		else:
-			var option_inst := option_scene.instantiate() as Button
-			option_inst.text = option
-			option_inst.name = str(i)
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+			var button := option_scene.instantiate() as Button
+			button.text = option
+			button.pressed.connect(
+				func():
+					option_chosen.emit(i, option)
+			)
+			option_inst = button
+		option_inst.name = str(i)
+		%OptionsContainer.add_child(option_inst)

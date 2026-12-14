@@ -1,5 +1,9 @@
 extends Control
 
+enum SellingRentalState { INACTIVE, INITIAL_CONVO, WAITING_FOR_PLAYER_FINAL_ANSWER, SOLD, REJECTED }
+
+var selling_rental_state := SellingRentalState.INACTIVE
+
 @export var people: Array[Person]
 @export var person_lookup_tab_scene: PackedScene
 
@@ -28,6 +32,9 @@ func _set_person_lookup(person: Person) -> void:
 
 func _start_dialogue() -> void:
 	var person := GlobalState.current_person
+	
+	selling_rental_state = SellingRentalState.INITIAL_CONVO
+	
 	dialogue.person = person
 	dialogue.show_dialogue(person.dialogue_set.intro.pick_random(), [
 		"Alright! Let me check your Driver's License first!",
@@ -38,3 +45,17 @@ func _ready() -> void:
 	GlobalState.current_person = _pick_new_person()
 	
 	_start_dialogue()
+
+func _handle_initial_convo_resp(index: int, label: String):
+	if index == 0:
+		# TODO: Allow Player to scan id and lookup Person.
+		pass
+	else:
+		# TODO: Set state to REJECTED
+		pass
+		
+
+func _on_dialogue_option_chosen(index: int, label: String) -> void:
+	match selling_rental_state:
+		SellingRentalState.INITIAL_CONVO:
+			_handle_initial_convo_resp(index, label)

@@ -28,6 +28,10 @@ GlobalState="*uid://xclrp3srgf5y"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/godot_state_charts/plugin.cfg")
+
 [physics]
 
 3d/physics_engine="Jolt Physics"

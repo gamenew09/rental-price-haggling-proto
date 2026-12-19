@@ -1,10 +1,13 @@
 class_name DialogueTab
 extends Control
 
-signal option_chosen(index: int, label: String)
+signal option_chosen(index: int, label: String, number_value: int)
+signal scan_drivers_license_pressed()
 
 @export var option_scene: PackedScene
 @export var haggle_scene: PackedScene
+
+const HAGGLE_CONVO_OPTION := "HAGGLE"
 
 @export var person: Person:
 	get():
@@ -14,6 +17,15 @@ signal option_chosen(index: int, label: String)
 		
 		_on_person_updated.call_deferred()
 
+func _ready() -> void:
+	scan_drivers_license_visible = false
+
+var scan_drivers_license_visible:
+	get():
+		return %ScanDriversLicenseButton.visible
+	set(x):
+		%ScanDriversLicenseButton.visible = x
+
 func _on_person_updated():
 	if !person:
 		%DialoguePersonFirstName.text = ""
@@ -22,10 +34,6 @@ func _on_person_updated():
 	
 	%DialoguePersonFirstName.text = person.first_name
 	%DialoguePersonImage.texture = person.photo
-
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	pass # Replace with function body.
 
 func show_dialogue(line: String, options: Array[String]) -> void:
 	# NOTE: This is a rich text label!
@@ -38,11 +46,11 @@ func show_dialogue(line: String, options: Array[String]) -> void:
 		var option := options[i]
 		
 		var option_inst: Control
-		if option == "HAGGLE":
+		if option == HAGGLE_CONVO_OPTION:
 			var haggle_opt := haggle_scene.instantiate() as HaggleChoice
 			haggle_opt.confirmed.connect(
 				func():
-					option_chosen.emit(i, option)
+					option_chosen.emit(i, option, haggle_opt.value)
 			)
 			option_inst = haggle_opt
 		else:
@@ -50,8 +58,12 @@ func show_dialogue(line: String, options: Array[String]) -> void:
 			button.text = option
 			button.pressed.connect(
 				func():
-					option_chosen.emit(i, option)
+					option_chosen.emit(i, option, 0)
 			)
 			option_inst = button
 		option_inst.name = str(i)
 		%OptionsContainer.add_child(option_inst)
+
+
+func _on_scan_drivers_license_button_pressed() -> void:
+	scan_drivers_license_pressed.emit()

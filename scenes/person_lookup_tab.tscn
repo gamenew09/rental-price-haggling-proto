@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c7d8iyj6lk771"]
 
 [ext_resource type="Script" uid="uid://bgvxl10phrvjv" path="res://scripts/person_lookup/person_lookup_tab.gd" id="1_s68j1"]
+[ext_resource type="PackedScene" uid="uid://dp1fwqx3s1sbi" path="res://scenes/person_lookup_tab/accident_driving_history_entry.tscn" id="2_xpxi8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymrjo"]
 bg_color = Color(0.8560673, 0.8560673, 0.856067, 1)
@@ -25,9 +26,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_s68j1")
+accident_history_entry_scene = ExtResource("2_xpxi8")
 metadata/_tab_index = 1
 
-[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1546263023]
+[node name="LicenseContainer" type="PanelContainer" parent="." unique_id=1546263023]
 layout_mode = 0
 offset_left = 32.0
 offset_top = 22.0
@@ -35,40 +37,83 @@ offset_right = 461.0
 offset_bottom = 243.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_ymrjo")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer" unique_id=2026272903]
+[node name="HBoxContainer" type="HBoxContainer" parent="LicenseContainer" unique_id=2026272903]
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainer/HBoxContainer" unique_id=1843972523]
+[node name="MarginContainer" type="MarginContainer" parent="LicenseContainer/HBoxContainer" unique_id=1843972523]
 layout_mode = 2
 theme_override_constants/margin_left = 4
 theme_override_constants/margin_top = 4
 theme_override_constants/margin_right = 4
 theme_override_constants/margin_bottom = 4
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/MarginContainer" unique_id=75243013]
+[node name="VBoxContainer" type="VBoxContainer" parent="LicenseContainer/HBoxContainer/MarginContainer" unique_id=75243013]
 layout_mode = 2
 
-[node name="ProfileTextureRect" type="TextureRect" parent="PanelContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=973485021]
+[node name="ProfileTextureRect" type="TextureRect" parent="LicenseContainer/HBoxContainer/MarginContainer/VBoxContainer" unique_id=973485021]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(128, 128)
+custom_maximum_size = Vector2(128, 128)
 layout_mode = 2
 texture = SubResource("PlaceholderTexture2D_ymrjo")
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer/HBoxContainer" unique_id=1952706721]
+[node name="VBoxContainer2" type="VBoxContainer" parent="LicenseContainer/HBoxContainer" unique_id=1952706721]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="Header" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1033504895]
+[node name="Header" type="Label" parent="LicenseContainer/HBoxContainer/VBoxContainer2" unique_id=1033504895]
 layout_mode = 2
 text = "Fake City Driver's License"
 label_settings = SubResource("LabelSettings_uhva6")
 horizontal_alignment = 1
 
-[node name="LicenseNum" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=1691581337]
+[node name="LicenseNum" type="Label" parent="LicenseContainer/HBoxContainer/VBoxContainer2" unique_id=1691581337]
 layout_mode = 2
 text = "AABB123123"
 
-[node name="FullNameLabel" type="Label" parent="PanelContainer/HBoxContainer/VBoxContainer2" unique_id=226355971]
+[node name="FullNameLabel" type="Label" parent="LicenseContainer/HBoxContainer/VBoxContainer2" unique_id=226355971]
 unique_name_in_owner = true
 layout_mode = 2
 text = "Daniel Tresdon"
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=534508389]
+layout_mode = 1
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -458.0
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HistoryContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1065852948]
+custom_minimum_size = Vector2(450, 0)
+layout_mode = 2
+
+[node name="DrivingHistoryHeader" type="Label" parent="MarginContainer/HistoryContainer" unique_id=222027040]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Driving History"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer/HistoryContainer" unique_id=188504707]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/HistoryContainer/ScrollContainer" unique_id=1928123504]
+custom_minimum_size = Vector2(0, 300)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/HistoryContainer/ScrollContainer/PanelContainer" unique_id=1247610640]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="DrivingHistoryContainer" type="VBoxContainer" parent="MarginContainer/HistoryContainer/ScrollContainer/PanelContainer/MarginContainer" unique_id=1291951924]
+unique_name_in_owner = true
+layout_mode = 2

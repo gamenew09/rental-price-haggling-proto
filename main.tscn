@@ -4,8 +4,18 @@
 [ext_resource type="Script" uid="uid://brux2rjv0sd8v" path="res://scripts/PrototypeMain.gd" id="1_1bvp3"]
 [ext_resource type="Script" uid="uid://ddsjtfrm4exa1" path="res://scripts/resources/person.gd" id="2_7mycd"]
 [ext_resource type="Resource" uid="uid://dvdt5lff606jc" path="res://resources/people/daniel_tresdon.tres" id="3_272bh"]
+[ext_resource type="PackedScene" uid="uid://c7d8iyj6lk771" path="res://scenes/person_lookup_tab.tscn" id="4_ycdy4"]
+[ext_resource type="Script" uid="uid://couw105c3bde4" path="res://addons/godot_state_charts/state_chart.gd" id="5_7mycd"]
+[ext_resource type="Script" uid="uid://jk2jm1g6q853" path="res://addons/godot_state_charts/compound_state.gd" id="6_5vw27"]
+[ext_resource type="Script" uid="uid://pfdhiqfp7v8n" path="res://scripts/rent_sell_states/inactive.gd" id="7_efxa6"]
+[ext_resource type="Script" uid="uid://3fr4s10nxrxs" path="res://scripts/rent_sell_states/initial_convo.gd" id="8_dg77c"]
+[ext_resource type="Script" uid="uid://cf1nsco3w0mf6" path="res://addons/godot_state_charts/transition.gd" id="8_ycdy4"]
+[ext_resource type="Script" uid="uid://bwsfs05xmq204" path="res://scripts/rent_sell_states/haggling/player_offer_haggling_state.gd" id="9_ycdy4"]
+[ext_resource type="Script" uid="uid://p2jdrg5e7smh" path="res://scripts/rent_sell_states/sold.gd" id="10_w48qg"]
+[ext_resource type="Script" uid="uid://budc45o4jysx8" path="res://scripts/rent_sell_states/rejected.gd" id="11_vivmo"]
+[ext_resource type="Script" uid="uid://jotbbcvxvt6h" path="res://scripts/rent_sell_states/haggling/person_thinking.gd" id="12_w48qg"]
 
-[node name="Control" type="Control" unique_id=370049462]
+[node name="Main" type="Control" unique_id=370049462]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -14,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_1bvp3")
 people = Array[ExtResource("2_7mycd")]([ExtResource("3_272bh")])
+person_lookup_tab_scene = ExtResource("4_ycdy4")
 
 [node name="TabContainer" type="TabContainer" parent="." unique_id=645254044]
 unique_name_in_owner = true
@@ -29,4 +40,116 @@ current_tab = 0
 unique_name_in_owner = true
 layout_mode = 2
 
+[node name="StateChart" type="Node" parent="." unique_id=2129027344]
+unique_name_in_owner = true
+script = ExtResource("5_7mycd")
+track_in_editor = true
+metadata/_custom_type_script = "uid://couw105c3bde4"
+
+[node name="CompoundState" type="Node" parent="StateChart" unique_id=883530043]
+script = ExtResource("6_5vw27")
+initial_state = NodePath("Inactive")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="Inactive" type="Node" parent="StateChart/CompoundState" unique_id=1335472830]
+script = ExtResource("7_efxa6")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToInitialConvo" type="Node" parent="StateChart/CompoundState/Inactive" unique_id=1488218654]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../InitialConvo")
+event = &"start_convo"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="InitialConvo" type="Node" parent="StateChart/CompoundState" unique_id=680812092]
+script = ExtResource("8_dg77c")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToWaitingForPlayerFinalAnswer" type="Node" parent="StateChart/CompoundState/InitialConvo" unique_id=862582278]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Haggling")
+event = &"advance_dialogue"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToRejected" type="Node" parent="StateChart/CompoundState/InitialConvo" unique_id=173911051]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Rejected")
+event = &"reject"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Haggling" type="Node" parent="StateChart/CompoundState" unique_id=327332297]
+script = ExtResource("6_5vw27")
+initial_state = NodePath("PlayerOffer")
+metadata/_custom_type_script = "uid://jk2jm1g6q853"
+
+[node name="ToRejected" type="Node" parent="StateChart/CompoundState/Haggling" unique_id=702925909]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Rejected")
+event = &"reject"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="ToSold" type="Node" parent="StateChart/CompoundState/Haggling" unique_id=793203692]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Sold")
+event = &"sold"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="PlayerOffer" type="Node" parent="StateChart/CompoundState/Haggling" unique_id=1056505446]
+script = ExtResource("9_ycdy4")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToPersonThinking" type="Node" parent="StateChart/CompoundState/Haggling/PlayerOffer" unique_id=400143796]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../PersonThinking")
+event = &"offer_amount"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="PersonThinking" type="Node" parent="StateChart/CompoundState/Haggling" unique_id=686541981]
+script = ExtResource("12_w48qg")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToPlayerOffer" type="Node" parent="StateChart/CompoundState/Haggling/PersonThinking" unique_id=236542856]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../PlayerOffer")
+event = &"haggle_back"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Sold" type="Node" parent="StateChart/CompoundState" unique_id=37624070]
+script = ExtResource("10_w48qg")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToInactive" type="Node" parent="StateChart/CompoundState/Sold" unique_id=966024964]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Inactive")
+event = &"reset"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
+[node name="Rejected" type="Node" parent="StateChart/CompoundState" unique_id=1812251867]
+script = ExtResource("11_vivmo")
+metadata/_custom_type_script = "uid://cytafq8i1y8qm"
+
+[node name="ToInactive" type="Node" parent="StateChart/CompoundState/Rejected" unique_id=1291813528]
+script = ExtResource("8_ycdy4")
+to = NodePath("../../Inactive")
+event = &"reset"
+delay_in_seconds = "0.0"
+metadata/_custom_type_script = "uid://cf1nsco3w0mf6"
+
 [connection signal="option_chosen" from="TabContainer/Dialogue" to="." method="_on_dialogue_option_chosen"]
+[connection signal="scan_drivers_license_pressed" from="TabContainer/Dialogue" to="." method="_on_dialogue_scan_drivers_license_pressed"]
+[connection signal="state_entered" from="StateChart/CompoundState/InitialConvo" to="StateChart/CompoundState/InitialConvo" method="_on_state_entered"]
+[connection signal="state_exited" from="StateChart/CompoundState/InitialConvo" to="StateChart/CompoundState/InitialConvo" method="_on_state_exited"]
+[connection signal="state_entered" from="StateChart/CompoundState/Haggling" to="StateChart/CompoundState/Haggling" method="_on_state_entered"]
+[connection signal="state_exited" from="StateChart/CompoundState/Haggling" to="StateChart/CompoundState/Haggling" method="_on_state_exited"]
+[connection signal="state_entered" from="StateChart/CompoundState/Haggling/PlayerOffer" to="StateChart/CompoundState/Haggling/PlayerOffer" method="_on_state_entered"]
+[connection signal="state_exited" from="StateChart/CompoundState/Haggling/PlayerOffer" to="StateChart/CompoundState/Haggling/PlayerOffer" method="_on_state_exited"]
+[connection signal="state_entered" from="StateChart/CompoundState/Haggling/PersonThinking" to="StateChart/CompoundState/Haggling/PersonThinking" method="_on_state_entered"]
+[connection signal="state_exited" from="StateChart/CompoundState/Haggling/PersonThinking" to="StateChart/CompoundState/Haggling/PersonThinking" method="_on_state_exited"]

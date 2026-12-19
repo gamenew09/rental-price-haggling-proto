@@ -13,18 +13,26 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ss2e0")
 option_scene = ExtResource("2_skwnd")
+haggle_scene = ExtResource("3_pliyr")
 metadata/_tab_index = 0
 
-[node name="DialoguePersonImageBG" type="ColorRect" parent="." unique_id=1568506741]
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=790731931]
+propagate_maximum_size = false
 clip_contents = true
 layout_mode = 0
 offset_left = 19.0
 offset_top = 15.0
 offset_right = 314.0
-offset_bottom = 446.0
+offset_bottom = 631.0
+theme_override_constants/separation = 8
+
+[node name="DialoguePersonImageBG" type="ColorRect" parent="VBoxContainer2" unique_id=1568506741]
+custom_minimum_size = Vector2(0, 431)
+clip_contents = true
+layout_mode = 2
 color = Color(0.41598046, 0.41598043, 0.4159804, 1)
 
-[node name="DialoguePersonImage" type="TextureRect" parent="DialoguePersonImageBG" unique_id=1066944825]
+[node name="DialoguePersonImage" type="TextureRect" parent="VBoxContainer2/DialoguePersonImageBG" unique_id=1066944825]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 15
@@ -32,6 +40,11 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ScanDriversLicenseButton" type="Button" parent="VBoxContainer2" unique_id=724546594]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Scan Driver's License"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1887491048]
 propagate_maximum_size = false
@@ -56,5 +69,4 @@ layout_mode = 2
 size_flags_vertical = 3
 columns = 2
 
-[node name="ChoiceHaggle" parent="VBoxContainer/OptionsContainer" unique_id=187329475 instance=ExtResource("3_pliyr")]
-layout_mode = 2
+[connection signal="pressed" from="VBoxContainer2/ScanDriversLicenseButton" to="." method="_on_scan_drivers_license_button_pressed"]

@@ -1,3 +1,4 @@
+class_name PrototypeMain
 extends Control
 
 enum SellingRentalState { INACTIVE, INITIAL_CONVO, WAITING_FOR_PLAYER_FINAL_ANSWER, SOLD, REJECTED }
@@ -12,11 +13,11 @@ var selling_rental_state := SellingRentalState.INACTIVE
 
 var person_lookup_tab: PersonLookupTab
 
-func _pick_new_person() -> Person:
+func pick_new_person() -> Person:
 	# In the future, this probably will be more thoughtfully picked.
 	return people.pick_random()
 
-func _set_person_lookup(person: Person) -> void:
+func set_person_lookup(person: Person) -> void:
 	if !person:
 		if person_lookup_tab:
 			person_lookup_tab.queue_free()
@@ -28,34 +29,19 @@ func _set_person_lookup(person: Person) -> void:
 		return
 	
 	person_lookup_tab = person_lookup_tab_scene.instantiate()
+	person_lookup_tab.person = person
 	tab_container.add_child(person_lookup_tab)
-
-func _start_dialogue() -> void:
-	var person := GlobalState.current_person
 	
-	selling_rental_state = SellingRentalState.INITIAL_CONVO
-	
-	dialogue.person = person
-	dialogue.show_dialogue(person.dialogue_set.intro.pick_random(), [
-		"Alright! Let me check your Driver's License first!",
-		"Nope, get the hell out of my rental place."
-	])
+func send_state_event(event: StringName) -> void:
+	%StateChart.send_event(event)
 
 func _ready() -> void:
-	GlobalState.current_person = _pick_new_person()
+	GlobalState.current_person = pick_new_person()
 	
-	_start_dialogue()
+	send_state_event.call_deferred(&"start_convo")
 
-func _handle_initial_convo_resp(index: int, label: String):
-	if index == 0:
-		# TODO: Allow Player to scan id and lookup Person.
-		pass
-	else:
-		# TODO: Set state to REJECTED
-		pass
-		
+func _on_dialogue_option_chosen(index: int, label: String, number_value: int) -> void:
+	print(index, " ", label, " ", number_value)
 
-func _on_dialogue_option_chosen(index: int, label: String) -> void:
-	match selling_rental_state:
-		SellingRentalState.INITIAL_CONVO:
-			_handle_initial_convo_resp(index, label)
+func _on_dialogue_scan_drivers_license_pressed() -> void:
+	set_person_lookup(GlobalState.current_person)

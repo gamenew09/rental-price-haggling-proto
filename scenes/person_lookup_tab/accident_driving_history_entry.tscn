@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://dp1fwqx3s1sbi"]
+
+[ext_resource type="Script" uid="uid://u2crpaoq2edf" path="res://scripts/person_lookup/accident_driving_history_entry.gd" id="1_46joy"]
+
+[node name="DrivingHistoryEntry" type="PanelContainer" unique_id=503075898]
+size_flags_vertical = 0
+script = ExtResource("1_46joy")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=917496636]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBox" type="VBoxContainer" parent="MarginContainer" unique_id=1933493092]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="HistoryHeader" type="HBoxContainer" parent="MarginContainer/VBox" unique_id=371957876]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="SeverityLabel" type="Label" parent="MarginContainer/VBox/HistoryHeader" unique_id=311690811]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 16
+text = "Minor"
+
+[node name="DateTimeLabel" type="Label" parent="MarginContainer/VBox/HistoryHeader" unique_id=1547686414]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 16
+text = "10/10/2026 00:00 PM"
+horizontal_alignment = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBox" unique_id=1593067446]
+layout_mode = 2
+theme_override_constants/margin_left = 8
+
+[node name="DescriptionLabel" type="Label" parent="MarginContainer/VBox/MarginContainer" unique_id=2040213045]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "This is a minor crash."
